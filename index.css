@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "@fontsource-variable/golos-text";
+@import "@fontsource-variable/sofia-sans-extra-condensed";
+
+:root {
+  color-scheme: light;
+  --ground: #f3f6f8;
+  --raised: #ffffff;
+  --tint: #e6ecf1;
+  --line: #ccd6de;
+  --ink: #13202a;
+  --muted: #52636f;
+  --accent: #0c5fb8;
+  --on-accent: #ffffff;
+  --warm: #b8432c;
+  --wet: #1766b8;
+
+  --icon-cloud: #a3b3c0;
+  --icon-cloud-dark: #7b8d9c;
+  --icon-sun: #eea21a;
+  --icon-moon: #7f93b8;
+  --icon-drop: #2478cf;
+  --icon-snow: #4a9ad4;
+  --icon-bolt: #e08a0b;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #10181f;
+  --raised: #18222b;
+  --tint: #1e2a34;
+  --line: #2f3e4a;
+  --ink: #e9eff3;
+  --muted: #9cadb9;
+  --accent: #86bdf4;
+  --on-accent: #0c1a28;
+  --warm: #f0937c;
+  --wet: #7fbcf5;
+
+  --icon-cloud: #b3c1cd;
+  --icon-cloud-dark: #8797a5;
+  --icon-sun: #f6bd49;
+  --icon-moon: #c5d2ec;
+  --icon-drop: #62adf4;
+  --icon-snow: #c4e2f8;
+  --icon-bolt: #f8c04c;
+}
+
+@theme inline {
+  --font-sans: "Golos Text Variable", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Sofia Sans Extra Condensed Variable", "Golos Text Variable", system-ui, sans-serif;
+
+  --color-ground: var(--ground);
+  --color-raised: var(--raised);
+  --color-tint: var(--tint);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-warm: var(--warm);
+  --color-wet: var(--wet);
+}
+
+@layer base {
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.5s;
+  }
+
+  button,
+  summary,
+  label:has(input[type="radio"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .on-sky :focus-visible {
+    outline-color: #fff;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  dialog::backdrop {
+    background: rgb(8 14 20 / 0.55);
+  }
+}
+
+@layer utilities {
+  /* Табличный «плюс» в узком шрифте слишком широкий, крупным цифрам он не нужен. */
+  .font-display {
+    font-variant-numeric: proportional-nums;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-in 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  dialog[open]::backdrop {
+    animation: fade-in 0.22s ease-out;
+  }
+
+  .loading-block {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  .spinning {
+    animation: spin 0.9s linear infinite;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: var(--dialog-from, translateY(-10px));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
